@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///C:/Users/Admin/Desktop/htmlfiles/index.html.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYM RAT — Luxury Performance Brand</title>
+<link href="./index_files/css2" rel="stylesheet">
+<style>
+:root {
+  --bg:#050505; --panel:#0f0f0f; --gold:#c6a355; --text:#eaeaea; --muted:#9ca3af;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 60px;background:rgba(0,0,0,.65);backdrop-filter:blur(14px);z-index:100;
+}
+nav h1{letter-spacing:4px;font-weight:700}
+nav .right{display:flex;align-items:center;gap:28px}
+nav a{color:var(--text);text-decoration:none;font-weight:500;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:.3s}
+nav a:hover::after{width:100%}
+.cart{position:relative;cursor:pointer;color:var(--gold);font-weight:600}
+.cart span{position:absolute;top:-6px;right:-10px;background:var(--gold);color:#000;border-radius:50%;padding:2px 7px;font-size:.7rem;font-weight:700}
+
+/* HERO */
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at top,#1b1b1b,#000)}
+.hero h2{font-size:4.5rem;line-height:1.05;animation:fadeUp 1.3s ease}
+.hero p{margin-top:18px;color:#aaa;animation:fadeUp 1.8s ease}
+.btn{margin-top:36px;display:inline-block;padding:14px 46px;border-radius:40px;background:linear-gradient(135deg,var(--gold),#f5d98b);color:#000;font-weight:700;text-decoration:none;transition:.35s}
+.btn:hover{transform:scale(1.1)}
+
+/* SECTION TITLES */
+section{padding:120px 80px}
+h3{font-size:2.8rem;margin-bottom:18px;text-align:center}
+.sub{color:var(--muted);text-align:center;margin-bottom:70px}
+
+/* COLLECTIONS */
+.toggle{display:flex;justify-content:center;gap:22px;margin-bottom:70px}
+.toggle button{background:none;border:2px solid var(--gold);color:var(--text);padding:10px 28px;border-radius:30px;cursor:pointer;transition:.3s}
+.toggle button.active,.toggle button:hover{background:var(--gold);color:#000}
+
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:42px}
+.product{
+  background:var(--panel);border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.7);
+  transform:translateY(60px);opacity:0;transition:.7s;cursor:pointer;
+  position:relative;
+}
+.product.show{transform:translateY(0);opacity:1}
+.product img{width:100%;height:320px;object-fit:cover;transition:transform .4s ease}
+.product:hover img{transform:scale(1.08)}
+.info{padding:28px}
+.info h4{margin-bottom:8px}
+.price{color:var(--gold);font-weight:600}
+.tag{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:20px;background:#000;color:var(--gold);font-size:.75rem}
+.add{margin-top:18px;display:inline-block;padding:8px 22px;border-radius:20px;border:1px solid var(--gold);cursor:pointer;transition:.3s}
+.add:hover{background:var(--gold);color:#000}
+
+/* CART PANEL */
+#cartPanel{
+  position:fixed;top:70px;right:30px;width:320px;max-height:80vh;background:#0b0b0b;border:2px solid var(--gold);
+  border-radius:18px;padding:20px;overflow-y:auto;box-shadow:0 10px 40px rgba(0,0,0,.7);display:none;z-index:200;
+}
+#cartPanel h4{margin-bottom:12px;color:var(--gold)}
+.cart-item{display:flex;justify-content:space-between;margin-bottom:12px}
+.cart-item span{color:#eaeaea}
+#cartTotal{margin-top:12px;font-weight:700;color:var(--gold);text-align:right}
+
+/* OTHER SECTIONS */
+.story{max-width:900px;margin:auto;text-align:center}
+.story p{color:#bcbcbc;line-height:1.8;font-size:1.05rem}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:34px;margin-top:80px}
+.feature{background:#0d0d0d;padding:34px;border-radius:26px;text-align:center;transition:.4s}
+.feature:hover{transform:translateY(-12px)}
+.feature h5{margin-bottom:10px;color:var(--gold)}
+.future{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
+.future div{background:#0b0b0b;padding:36px;border-radius:26px;text-align:center}
+footer{text-align:center;padding:60px;background:#030303;color:#777}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>GYM RAT</h1>
+  <div class="right">
+    <a href="file:///C:/Users/Admin/Desktop/htmlfiles/index.html.html#home">Home</a>
+    <a href="file:///C:/Users/Admin/Desktop/htmlfiles/index.html.html#collections">Store</a>
+    <a href="file:///C:/Users/Admin/Desktop/htmlfiles/index.html.html#story">Story</a>
+    <a href="file:///C:/Users/Admin/Desktop/htmlfiles/index.html.html#future">Future</a>
+    <div class="cart" onclick="toggleCart()">🛒 <span id="cartCount">0</span></div>
+  </div>
+</nav>
+
+<div class="hero" id="home">
+  <div>
+    <h2>BUILT FROM<br>INNER ENGINE</h2>
+    <p>Streetwear × Performance × Discipline</p>
+    <a href="file:///C:/Users/Admin/Desktop/htmlfiles/index.html.html#collections" class="btn">Enter Store</a>
+  </div>
+</div>
+
+<section id="collections">
+  <h3>Collections</h3>
+  <p class="sub">Luxury drops. Zero compromise.</p>
+
+  <div class="toggle">
+    <button class="active" onclick="showCollection(event,&#39;core&#39;)">CORE</button>
+    <button onclick="showCollection(event,&#39;reprobates&#39;)" class="">REPROBATES</button>
+  </div>
+
+  <div class="products" id="core" style="display: grid;">
+    <div class="product show" data-name="CORE ENGINE Hoodie" data-price="4999">
+      <img src="./index_files/circular arc.jpeg.jpeg">
+      <div class="info">
+        <h4>CORE ENGINE Hoodie</h4>
+        <p class="price">₹4,999</p>
+        <span class="tag">Limited Drop</span>
+        <span class="add" onclick="addToCart(event)">Add to Cart</span>
+      </div>
+    </div>
+    <div class="product show" data-name="TRI-ARC CORE Hoodie" data-price="5499">
+      <img src="./index_files/triangular arc.jpeg">
+      <div class="info">
+        <h4>TRI-ARC CORE Hoodie</h4>
+        <p class="price">₹5,499</p>
+        <span class="tag">Architect Series</span>
+        <span class="add" onclick="addToCart(event)">Add to Cart</span>
+      </div>
+    </div>
+    <div class="product show" data-name="CORE ENGINE Tank" data-price="1599">
+      <img src="./index_files/tank top circular arc.jpeg" "="">
+      <div class="info">
+        <h4>TRI ARC Tank</h4>
+        <p class="price">₹1,599</p>
+        <span class="tag">Performance Fit</span>
+        <span class="add" onclick="addToCart(event)">Add to Cart</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="products" id="reprobates" style="display: none;">
+    <div class="product show" data-name="REPROBATES TEN Tee" data-price="2199">
+      <img src="./index_files/reprobates.jpeg">
+      <div class="info">
+        <h4>REPROBATES TEN Tee</h4>
+        <p class="price">₹2,199</p>
+        <span class="tag">Art Edition</span>
+        <span class="add" onclick="addToCart(event)">Add to Cart</span>
+      </div>
+    </div>
+    <div class="product show" data-name="REPROBATES ARC Hoodie" data-price="5799">
+      <img src="./index_files/ChatGPT Image Jan 15, 2026, 08_33_55 PM.png">
+      <div class="info">
+        <h4>REPROBATES ARC Hoodie</h4>
+        <p class="price">₹5,799</p>
+        <span class="tag">Dark Geometry</span>
+        <span class="add" onclick="addToCart(event)">Add to Cart</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cart Panel -->
+<div id="cartPanel">
+  <h4>Your Cart</h4>
+  <div id="cartItems"></div>
+  <div id="cartTotal">Total: ₹0</div>
+</div>
+
+<section id="story">
+  <h3>The Philosophy</h3>
+  <div class="story">
+    <p>
+      GYM RAT is not fashion. It is discipline made visible. Built for those who operate in silence, 
+      refine themselves daily, and believe the body is an engine. Limited drops. No dilution. 
+      The same mindset will power our future farms and pilot-grade essentials.
+    </p>
+  </div>
+</section>
+
+<section id="future">
+  <h3>What’s Coming</h3>
+  <div class="future">
+    <div><h5>PILOT ESSENTIALS</h5><p>Flight bags, gloves, performance wear.</p></div>
+    <div><h5>ORGANIC FARMS</h5><p>Export-grade produce &amp; clean food chain.</p></div>
+    <div><h5>GLOBAL DELIVERY</h5><p>Partnered logistics. Worldwide shipping.</p></div>
+  </div>
+</section>
+
+<section id="philosophy">
+  <h3>Our Philosophy</h3>
+  <p class="sub">Discipline. Power. Aura.</p>
+  <div class="features">
+    <div class="feature"><h5>INNER ENGINE</h5><p>Built for those who move in silence and strike with purpose.</p></div>
+    <div class="feature"><h5>NO COMPROMISE</h5><p>Luxury fabrics, brutal honesty, zero dilution.</p></div>
+    <div class="feature"><h5>GLOBAL VISION</h5><p>Streetwear today. Aviation &amp; farms tomorrow.</p></div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <h3>Brand Roadmap</h3>
+  <p class="sub">This is only phase one.</p>
+  <div class="features">
+    <div class="feature"><h5>PHASE I</h5><p>Streetwear &amp; gymwear drops.</p></div>
+    <div class="feature"><h5>PHASE II</h5><p>Pilot essentials &amp; travel gear.</p></div>
+    <div class="feature"><h5>PHASE III</h5><p>Organic farms, exports &amp; global logistics.</p></div>
+  </div>
+</section>
+
+<footer>
+  © 2026 GYM RAT. Discipline is the real luxury.
+</footer>
+
+<script>
+// Intersection observer for fade-in
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})
+},{threshold:0.2})
+document.querySelectorAll('.product').forEach(p=>observer.observe(p))
+
+// Cart
+let cart = [];
+function addToCart(event){
+  event.stopPropagation();
+  const productDiv = event.target.closest('.product');
+  const name = productDiv.dataset.name;
+  const price = Number(productDiv.dataset.price);
+  cart.push({name, price});
+  document.getElementById('cartCount').innerText = cart.length;
+  renderCart();
+}
+
+function toggleCart(){
+  const panel = document.getElementById('cartPanel');
+  panel.style.display = panel.style.display==='block' ? 'none' : 'block';
+}
+
+function renderCart(){
+  const container = document.getElementById('cartItems');
+  container.innerHTML = '';
+  let total = 0;
+  cart.forEach(item=>{
+    const div = document.createElement('div');
+    div.className='cart-item';
+    div.innerHTML = `<span>${item.name}</span><span>₹${item.price}</span>`;
+    container.appendChild(div);
+    total += item.price;
+  });
+  document.getElementById('cartTotal').innerText = `Total: ₹${total}`;
+}
+
+// Collection toggle
+function showCollection(event,id){
+  document.querySelectorAll('.products').forEach(p=>p.style.display='none');
+  document.getElementById(id).style.display='grid';
+  document.querySelectorAll('.toggle button').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+</script>
+
+
+
+</body></html>
